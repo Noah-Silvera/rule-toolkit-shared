@@ -1,0 +1,9 @@
+{
+  "name": "rule-toolkit-shared",
+  "version": "0.1.0",
+  "description": "Shared bash and python helpers for the rule-enforcement toolkit: override nonces (owner-approved exceptions to a block) and quote-aware shell command segmentation.",
+  "author": {
+    "name": "Noah Silvera"
+  },
+  "license": "MIT"
+}
