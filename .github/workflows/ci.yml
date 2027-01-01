@@ -9,8 +9,16 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - run: npm test --if-present
+      - name: test
+        run: |
+          if [ -f package.json ]; then
+            npm test --if-present
+          else
+            # Plugin repos carry no package.json: syntax-check what they ship.
+            while IFS= read -r -d '' f; do bash -n "$f"; done < <(find . -name '*.sh' -not -path './.git/*' -print0)
+            while IFS= read -r -d '' f; do node --check "$f"; done < <(find . -name '*.mjs' -not -path './.git/*' -print0)
+          fi
